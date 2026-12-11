@@ -45,16 +45,16 @@ same file runs the two commands sequentially with the `#@` lines ignored.
 ### Homebrew (recommended)
 
 ```bash
-brew install antonjk/tap/janus
+brew install kimbalr/tap/janus
 ```
 
-This also installs [`cprintf`](https://github.com/antonjk/bash-cprintf) for colored
+This also installs [`cprintf`](https://github.com/kimbalr/bash-cprintf) for colored
 output.
 
 ### From source (development tree)
 
 ```bash
-git clone https://github.com/antonjk/janus.git
+git clone https://github.com/kimbalr/janus.git
 cd janus
 ./bin/janus-run examples/nested-async.sh      # run directly from the tree
 ```
@@ -169,7 +169,7 @@ registers one step per pass with that pass's values baked in).
 
 - The runtime requires **Bash 4+** (`wait -n`, etc.). The transpiler itself also runs
   under Bash 3.2. On macOS, install a modern Bash (e.g. `brew install bash`).
-- Color is provided by [`cprintf`](https://github.com/antonjk/bash-cprintf) when
+- Color is provided by [`cprintf`](https://github.com/kimbalr/bash-cprintf) when
   available on `PATH`; otherwise Janus uses a vendored single-file `cprintf-lib`, and
   failing that falls back to plain text with markup stripped. Output never hard-fails
   on formatting.

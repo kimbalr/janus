@@ -500,7 +500,7 @@ _janus_spin_on_line() {
       declare -f _janus_launch_window >/dev/null 2>&1 && _janus_launch_window
       local frame="${work:$(( i % nglyph )):${take}}"
       # Redraw the whole line: padded header then spinner (left-justified in spin_w bytes).
-      cprintf "\r%s<fg:white>%-${hdr_w}s</fg>  [ <fg:blue>%-${spin_w}b</fg> ]" "${pad}" "${header}" "${frame}"
+      cprintf "\r%s<fg:white!>%-${hdr_w}s</fg>  [ <fg:blue>%-${spin_w}b</fg> ]" "${pad}" "${header}" "${frame}"
       i=$(( i + 1 ))
       sleep 0.1
    done
@@ -568,14 +568,14 @@ _janus_print_step_done() {
    local st_w="${_WT_STATUS_W:-3}"
 
    if (( status == 0 )); then
-      cprintf "%s<fg:white>%-${hdr_w}s</fg>  [ <fg:green>%-${st_w}s</fg> ]\033[K\n" "${pad}" "${header}" "${ok_text}"
+      cprintf "%s<fg:white!>%-${hdr_w}s</fg>  [ <fg:green>%-${st_w}s</fg> ]\033[K\n" "${pad}" "${header}" "${ok_text}"
       if (( succ_lines > 0 )) && [[ -s "${out}" ]]; then
          tail -n "${succ_lines}" "${out}" | while IFS= read -r l; do
             cprintf "%s%s\n" "${opad}" "${l}"
          done
       fi
    else
-      cprintf "%s<fg:white>%-${hdr_w}s</fg>  [ <fg:red>%-${st_w}s</fg> ]\033[K\n" "${pad}" "${header}" "${err_text}"
+      cprintf "%s<fg:white!>%-${hdr_w}s</fg>  [ <fg:red>%-${st_w}s</fg> ]\033[K\n" "${pad}" "${header}" "${err_text}"
       if (( fail_lines > 0 )) && [[ -s "${out}" ]]; then
          tail -n "${fail_lines}" "${out}" | while IFS= read -r l; do
             cprintf "%s<fg:red>%s</fg>\n" "${opad}" "${l}"

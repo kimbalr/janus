@@ -1,6 +1,6 @@
 # Releasing janus
 
-Janus is distributed via the Homebrew tap `antonjk/homebrew-tap`
+Janus is distributed via the Homebrew tap `kimbalr/homebrew-tap`
 (`Formula/janus.rb`). A release is a git tag whose GitHub-generated tarball the
 formula pins by SHA256.
 
@@ -14,19 +14,19 @@ git push origin v1.0.0
 GitHub then serves the source tarball at:
 
 ```
-https://github.com/antonjk/janus/archive/refs/tags/v1.0.0.tar.gz
+https://github.com/kimbalr/janus/archive/refs/tags/v1.0.0.tar.gz
 ```
 
 ## 2. Compute the tarball SHA256
 
 ```bash
-curl -fsSL https://github.com/antonjk/janus/archive/refs/tags/v1.0.0.tar.gz \
+curl -fsSL https://github.com/kimbalr/janus/archive/refs/tags/v1.0.0.tar.gz \
   | shasum -a 256
 ```
 
 ## 3. Update the formula
 
-In `antonjk/homebrew-tap/Formula/janus.rb`:
+In `kimbalr/homebrew-tap/Formula/janus.rb`:
 
 - set `url` to the `v<version>` tarball,
 - set `sha256` to the value from step 2,
@@ -35,8 +35,8 @@ In `antonjk/homebrew-tap/Formula/janus.rb`:
 ## 4. Verify the install
 
 ```bash
-brew tap antonjk/tap
-brew install --build-from-source janus     # or just: brew install antonjk/tap/janus
+brew tap kimbalr/tap
+brew install --build-from-source janus     # or just: brew install kimbalr/tap/janus
 brew test janus
 brew audit --strict --online janus          # optional, pre-publish lint
 ```

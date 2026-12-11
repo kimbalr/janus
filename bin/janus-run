@@ -273,9 +273,10 @@ if (( EMIT )); then
 fi
 
 # Run: transpile to a temp file, then execute it with the forwarded args.
-TMP_SCRIPT="$(mktemp "${TMPDIR:-/tmp}/janus-run.XXXXXX")" || die "mktemp failed"
+TMP_SCRIPT="$(mktemp "$(dirname "${SCRIPT}")/janus-run.XXXXXX")" || die "mktemp failed"
 trap 'rm -f "${TMP_SCRIPT}"' EXIT
 emit_transpiled >"${TMP_SCRIPT}" || die "transpilation failed"
-
+NEW_PATH="$(dirname "${SCRIPT}"):${PATH}"
+export PATH="${NEW_PATH}"
 bash "${TMP_SCRIPT}" "${SCRIPT_ARGS[@]}"
 exit $?
